@@ -22,6 +22,7 @@ def resource_scope(files, *, uncertain=False, major=False):
     return dict(kinds=[k for k in RESOURCE_KINDS if k in selected],
                 reason='only isolated SSE/WebSocket adapters changed; shared native/session/dependency inputs unchanged')
 PUBLISHING_TOOLS = {
+    ".github/workflows/browser-dependency.yml",
     'scripts/promote_tag.py',
     'node/scripts/restore-publication.py', 'node/scripts/release_assets.py',
     'node/scripts/npm-recovery.mjs', 'node/scripts/test-npm-recovery.mjs',

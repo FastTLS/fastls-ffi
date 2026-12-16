@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 PUBLISHING_TOOLS = {
+    ".github/workflows/browser-dependency.yml",
     'scripts/promote_tag.py',
     'node/scripts/restore-publication.py', 'node/scripts/release_assets.py',
     'node/scripts/npm-recovery.mjs', 'node/scripts/test-npm-recovery.mjs',
