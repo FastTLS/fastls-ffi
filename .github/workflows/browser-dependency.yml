@@ -16,6 +16,6 @@ concurrency:
 
 jobs:
   propose:
-    uses: FastTLS/imitate/.github/workflows/consumer-updates.yml@6da02f72a14ee80d07507dba731286ce558ee065
+    uses: FastTLS/imitate/.github/workflows/consumer-updates.yml@a87317f42921cd80c385f1683664ac3656fe1674
     with:
-      updater_ref: 6da02f72a14ee80d07507dba731286ce558ee065
+      updater_ref: a87317f42921cd80c385f1683664ac3656fe1674
