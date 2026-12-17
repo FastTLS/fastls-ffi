@@ -1,8 +1,8 @@
 # npm 分发与发布
 
-本次源码候选为 **0.16.4**，尚未完成正式上传与公开来源/安装核验，不能据 package.json 版本提升写成已经发布。后续发布仅使用六包已配置的 GitHub Actions OIDC Trusted Publisher，不采用本机登录或长期 Token 回退。
+当前稳定版 **0.16.4** 的六包版本、摘要、签名来源与安装按实际发行回执核对。后续发布仅使用六包已配置的 GitHub Actions OIDC Trusted Publisher，不采用本机登录或长期 Token 回退。
 
-所有命令从仓库根目录执行。当前正式版本为 `0.16.3`（2026-11-22 核对），正式发布使用 `latest`；历史开发版为 `0.10.1-dev.0`；版本或发布状态以 `node/package.json`、npm registry 和成功工作流为准。用户 API 见 [README.md](README.md)，测试范围见 [PARITY.md](PARITY.md)。
+所有命令从仓库根目录执行。当前正式版本为 `0.16.4`（2026-12-17核对），正式发布使用 `latest`；历史开发版为 `0.10.1-dev.0`；版本或发布状态以 `node/package.json`、npm registry 和成功工作流为准。用户 API 见 [README.md](README.md)，测试范围见 [PARITY.md](PARITY.md)。
 
 主包是 `@fastls/fastls`，原生库通过同版本的可选依赖分发：
 

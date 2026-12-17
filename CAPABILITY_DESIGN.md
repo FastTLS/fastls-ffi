@@ -1,12 +1,12 @@
 # Transport capability contract and historical S3 decision
 
-Current source candidate: policy, complete Spec and explicit H3 are implemented
+Current stable Python 0.7.4 / Node 0.16.4 (verified 2026-12-17) implement policy, complete Spec and explicit H3
 through an optional ABI-v1 constructor and independent feature markers. The
 frozen contract, limits and evidence requirements are in
 [CAPABILITIES.md](CAPABILITIES.md). Existing release libraries do not gain the
 features from a documentation update. The following is the historical S3
 design snapshot; its proposed names and implementation status describe S3,
-not the current candidate.
+not the current SDK.
 
 ## Historical S3 design
 

@@ -1,8 +1,10 @@
 # Fastls Node.js SDK
 
-Python **0.7.3** / Node **0.16.3** include imitate **v0.1.3** browser data. Explicit Windows selectors: `chrome/158/windows`, `edge/158/windows`, `firefox/160/windows`. See [browser maintenance](https://github.com/FastTLS/fastls-ffi/blob/main/FINGERPRINTS.md) for evidence and upgrade boundaries.
+Python **0.7.4** / Node **0.16.4** include imitate **v0.1.4** browser data. Explicit Windows selectors: `chrome/159/windows`, `edge/159/windows`, `firefox/162/windows`. Verified on 2026-12-17; see [browser maintenance](https://github.com/FastTLS/fastls-ffi/blob/main/FINGERPRINTS.md) for release identities, evidence scope and upgrade boundaries.
 
-Python **0.7.1** / Node **0.16.1** pin Go **v0.2.1** with bounded H3 error-connection retirement and immutable native-byte promotion. See [the delivery contract](https://github.com/FastTLS/fastls-ffi/blob/v0.7.1/DELIVERY_LIFECYCLE.md).
+Historical November 22, 2026 delivery: Python **0.7.3** / Node **0.16.3** include imitate **v0.1.3** browser data. Explicit Windows selectors: `chrome/158/windows`, `edge/158/windows`, `firefox/160/windows`. See [browser maintenance](https://github.com/FastTLS/fastls-ffi/blob/main/FINGERPRINTS.md) for evidence and upgrade boundaries.
+
+Historical Python **0.7.1** / Node **0.16.1** candidate pin Go **v0.2.1** with bounded H3 error-connection retirement and immutable native-byte promotion. See [the delivery contract](https://github.com/FastTLS/fastls-ffi/blob/v0.7.1/DELIVERY_LIFECYCLE.md).
 
 Python 0.7.0 / Node 0.16.0 add immutable H3 configuration and effective owner snapshots: see [the shared contract](https://github.com/FastTLS/fastls-ffi/blob/node-v0.16.0/H3_CONFIG.md). Native capability: http3_config_v1; core: Go v0.2.0.
 
@@ -31,7 +33,7 @@ const h3 = new Session({ httpVersion: 'h3' });
 try { await h3.get('https://example.com'); } finally { await h3.closeAsync(); }
 ```
 
-Node.js 22+ 的 Fastls C ABI v1 绑定，提供 Promise API、TypeScript 声明、ESM 和 CommonJS 入口。本文对应 **0.16.3**。
+Node.js 22+ 的 Fastls C ABI v1 绑定，提供 Promise API、TypeScript 声明、ESM 和 CommonJS 入口。本文对应 **0.16.4**。
 
 支持 HTTP/1.1、HTTP/2、流式上传下载、双工、SSE、WebSocket、会话 Cookie 和 HTTP/HTTPS/SOCKS 代理。网络请求由 Go 执行，通过 Koffi 在当前 Node 进程中调用；使用者无需 Python 或 RPC 服务。
 
@@ -47,7 +49,7 @@ Node.js 22+ 的 Fastls C ABI v1 绑定，提供 Promise API、TypeScript 声明�
 安装指定版本：
 
 ```sh
-npm install @fastls/fastls@0.16.3
+npm install @fastls/fastls@0.16.4
 ```
 
 主包通过同版本的可选依赖自动安装当前平台的 Fastls 原生库。保留 optional dependencies；支持 Windows x64、Linux glibc x64/arm64、macOS x64/arm64。Linux musl 和其它架构没有内置包。具体系统最低版本见原生包的 `native/manifest.json`。
@@ -364,6 +366,10 @@ send/ping/pong等到原生写入完成；同时最多一名读者和一名写入
 npm run test:quick先运行类型、清单及WS/原生用例；test:ws针对25项WS和16项共享Cookie；test:ws:soak运行独立60秒/32路资源回收。快速反馈不能替代231项源码/安装包完整回归与六组平台验收。
 
 0.10.1 SDK 使用不含 Cookie 的原生传输上下文，并在 JavaScript 中完成 Cookie 选择及响应更新。旧原生 Cookie 能力只为历史客户端保留。npm run test:compat 验证当前完整库的收发、显式头和失败握手。
+
+## 资源验收范围
+
+本次最终 main `adb7847` 的 [Linux通用资源任务](https://github.com/FastTLS/fastls-ffi/actions/runs/50007174019/job/154150635984)使用 Node **24.22.3** 的默认堆配置；测试命令显式启用 `--expose-gc`，没有 `--max-semi-space-size` 或 `--max-old-space-size` 等堆限制，其余标准测试参数保持原场景。在 **300.089628秒、53,690次请求**的原场景中，RSS恢复增量 **90,681,344字节**低于原 **100,663,296字节（96MiB）**门槛，峰值增量 **94,609,408字节**低于原 **134,217,728字节（128MiB）**门槛；Go heap峰值增量 **6,701,056字节**，FD和goroutine增量均为 **0**，任务通过。原生输入与源码绑定已核对；该结果只适用于记录的Linux场景与实际输入，不外推任意负载。11月22日默认VM失败与受控参数通过的历史结果仍保留；其它平台检查和正式包装分别核对。
 
 ## 原生就绪通知
 

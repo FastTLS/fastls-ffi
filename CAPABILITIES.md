@@ -5,12 +5,9 @@
 > Full Spec / address policy / explicit H3 first shipped in Python 0.2.0 / Node 0.11.0.
 > The older baseline mentioned below records the original capability introduction.
 
-# Native transport capabilities (development candidate)
+# Native transport capabilities
 
-These APIs are implemented in this source candidate. They are not enabled in
-the existing Python 0.1.5 / Node 0.10.2 release libraries. The ABI stays at 1;
-existing symbols and default requests remain compatible. Check both the
-specific feature and optional constructor symbol before sending new options.
+Current stable SDKs are Python **0.7.4** / Node **0.16.4** (verified 2026-12-17). These APIs first shipped in Python 0.2.0 / Node 0.11.0; the historical Python 0.1.5 / Node 0.10.2 libraries lack them. The ABI stays at 1, and existing symbols and default requests remain compatible. Check both the specific feature and optional constructor symbol before sending new options.
 
 - Constructor: `fastls_transport_create_with_options(const char *, size_t)`.
 - Constructor feature: `transport_options_v1`.
@@ -61,8 +58,7 @@ select another pool, but cannot change policy or downgrade forced H3.
 Per-owner pool identity includes Spec snapshot, protocol, CA and proxy.
 Different owners never share pools. The existing 16-configuration owner limit
 and 64-owner engine limit remain in force. This is TLS/H1/H2 configuration,
-not a browser QUIC/H3 fingerprint. Spec-configured WebSockets are rejected in
-this candidate instead of silently using a selector.
+not a browser QUIC/H3 fingerprint. Spec-configured WebSockets are rejected instead of silently using a selector.
 
 ## Explicit HTTP/3
 
@@ -76,8 +72,7 @@ Cancellation, body closure and Session closure follow existing SDK ownership.
 Python sync/async Session and request helpers, Node Session and fetch support
 the new selection. Standalone Node fetch may create a policy owner through
 `addressPolicy`; `session.fetch()` cannot replace its Session policy. Cookie
-and redirect state remain in the SDK. Browser QUIC fingerprinting, UDP proxies,
-automatic retries and new platforms are outside this batch.
+and redirect state remain in the SDK. Browser QUIC fingerprinting, UDP proxies and additional platforms remain unsupported. Optional business retries first shipped separately in Python 0.3.0 / Node 0.12.0; see [reliability](RELIABILITY.md).
 
 ## Errors and evidence
 

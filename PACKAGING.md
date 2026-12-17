@@ -1,6 +1,6 @@
 # Python 平台包与 GitHub 发布
 
-正式版本生成内置动态库的 wheel 与 SDK-only sdist，发布到 GitHub Releases；新增的 `fastls` Python 包在同一标签全部门禁及 GitHub Release 成功后通过 Trusted Publishing 上传 PyPI。首个 PyPI 版本是否已发布，以索引实际记录为准。验证结果以标签对应的 GitHub Actions 为准。
+正式版本生成内置动态库的 wheel 与 SDK-only sdist，发布到 GitHub Releases；新增的 `fastls` Python 包在同一标签全部门禁及 GitHub Release 成功后通过 Trusted Publishing 上传 PyPI。当前稳定版为 Python **0.7.4**（2026-12-17核对），正式版本、摘要与来源见 [PyPI发布说明](PYPI.md)。验证结果以标签对应的 GitHub Actions 为准。
 
 普通 CI 使用唯一的 `0.1.0.dev<run-number>` 开发版本。只有通过平台 `release` 验收后，wheel、sdist、原生审计记录和 `development-snapshot.json` 才会作为 `development-snapshot-*` 产物保留14天，并标记 `development-only`、`publishable: false`。
 
@@ -17,7 +17,7 @@
 ## 正式平台范围
 
 - Windows amd64：`py3-none-win_amd64`，原生 Windows runner 验收。
-- Linux amd64/arm64：历史 v0.1.2 使用普通 `linux_*` 标签；新候选在原生 Ubuntu 24.04 runner 使用固定 auditwheel 工具审计并生成 `manylinux_2_39_*` wheel，然后运行完整消费者验收。修复若改变已认证原生库摘要，构建直接失败；不把改名视为认证。仍要求 glibc 2.39+，门禁拒绝更高 GLIBC 符号需求。未认证 musllinux。
+- Linux amd64/arm64：历史 v0.1.2 使用普通 `linux_*` 标签；当前Linux平台包在原生 Ubuntu 24.04 runner 使用固定 auditwheel 工具审计并生成 `manylinux_2_39_*` wheel，然后运行完整消费者验收。修复若改变已认证原生库摘要，构建直接失败；不把改名视为认证。仍要求 glibc 2.39+，门禁拒绝更高 GLIBC 符号需求。未认证 musllinux。
 - macOS amd64/arm64：保守使用构建及验收主机的系统大版本作为 wheel 最低版本，不沿用可能早于 Go 运行时要求的 Python 最低部署标签。附 `otool` 依赖和加载命令。
 - Python 最低版本仍为 3.10；当前六组矩阵没有穷举其后所有 Python 版本。
 

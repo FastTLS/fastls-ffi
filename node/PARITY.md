@@ -1,8 +1,10 @@
 # Python / Node 验收对应关系
 
-2026-11-22：五分钟通用 Node 资源检查与 SSE／代理／WebSocket 检查一样固定 `--max-semi-space-size=16`，记录 Node、V8 和完整运行参数。该参数约束验收进程的 JavaScript 年轻代，不改变 SDK 默认启动方式；功能与安装套件继续使用普通 Node 参数。峰值 128 MiB、回收后 96 MiB RSS 增量及原 Go heap、句柄、并发和时长限制保持。基线和回收末点使用相同的显式 JS GC，所有运行中样本仍用于峰值检查。默认 Node 24.22.3 的五分钟对照中，新数据曾出现约 99 MiB RSS 增量，显式 GC 后活跃 JS heap 已回落但 RSS 页未完全归还；原失败和新旧库/VM 参数对照保留，不据受控配置通过宣称默认 VM 满足同一 RSS 门槛。本次没有修改 SDK 的内存管理或传输机制。
+2026-12-17：Python 0.7.4 / Node 0.16.4 的最终 main `adb7847` 在 [Linux通用资源任务](https://github.com/FastTLS/fastls-ffi/actions/runs/50007174019/job/154150635984)通过原默认堆场景：Node24.22.3，显式 `--expose-gc`，没有 `--max-semi-space-size` 或 `--max-old-space-size` 等堆限制，其余标准测试参数保持原场景；300.089628秒、53,690次请求，RSS恢复增量90,681,344B < 100,663,296B（96MiB），峰值增量94,609,408B < 134,217,728B（128MiB），Go heap峰值增量6,701,056B，FD/goroutine增量0。原生输入与源码绑定已核对，结果仅覆盖该Linux负载与输入。11月22日默认VM失败、受控参数通过以及旧库诊断保持其原身份；不据本次结果外推任意负载。
 
-当前共享清单为 18 个 Python 行为套件、234 个具名场景，新增的 15 项可靠性/离线配置场景已有 Node 对应。另有原生绑定、Node SDK/fetch 专有检查和本批 2 项 fetch 重试/取消检查；完整运行总数以候选日志为准。源码、GitHub 内置库候选和 npm 拆分包分别运行适用套件。TypeScript、真实库 Cookie 兼容、安装及发布边界检查另计。
+2026-11-22（历史）：五分钟通用 Node 资源检查与 SSE／代理／WebSocket 检查一样固定 `--max-semi-space-size=16`，记录 Node、V8 和完整运行参数。该参数约束验收进程的 JavaScript 年轻代，不改变 SDK 默认启动方式；功能与安装套件继续使用普通 Node 参数。峰值 128 MiB、回收后 96 MiB RSS 增量及原 Go heap、句柄、并发和时长限制保持。基线和回收末点使用相同的显式 JS GC，所有运行中样本仍用于峰值检查。默认 Node 24.22.3 的五分钟对照中，新数据曾出现约 99 MiB RSS 增量，显式 GC 后活跃 JS heap 已回落但 RSS 页未完全归还；原失败和新旧库/VM 参数对照保留，不据受控配置通过宣称默认 VM 满足同一 RSS 门槛。本次没有修改 SDK 的内存管理或传输机制。
+
+当前共享清单为 **19个Python行为套件、248个具名场景**，包括可靠性/离线配置、完整能力与指纹适配场景；均有显式Node对应。`test:parity`核对源码摘要与对应清单，不执行这248个场景。原生绑定、Node SDK/fetch专有检查另计；各入口实际执行总数和通过结果以对应源码/安装回执为准。源码、GitHub 内置库候选和 npm 拆分包分别运行适用套件。TypeScript、真实库 Cookie 兼容、安装及发布边界检查另计。
 
 当前开发源码新增独立原始响应的缓冲/流式字节、多值头与 Trailer 对照；已发布 Node 0.10.1 的历史验收仍为 211 个 Python 对应场景、231 项功能检查，不据此扩大旧版本覆盖。
 
@@ -26,13 +28,14 @@ Python 0.1.4 新增模块级 request/get/post 等一次性同步调用，tests/t
 - `test_duplex.py`：13 项。
 - `test_sse.py`：23 项。
 - `test_notifications.py`：21 项。
-- `test_proxy.py`：14 项。
+- `test_proxy.py`：15 项。
 - `test_request_options.py`：16 项。
 - `test_websocket.py`：25 项。
 - `test_websocket_cookies.py`：16 项。
 - `test_response_metadata.py`：1 项。
-- `test_capabilities.py`：7 项。
+- `test_capabilities.py`：14 项。
 - `test_reliability.py`：15 项，重试/正文重放、H1/H2/H3、取消与离线配置。
+- `test_fingerprint_adapter.py`：6项，紧凑参数转换、H2流字段、能力拒绝与Bundle/Store。
 
 可靠性语言适配：Python 同时测试同步线程关闭和 asyncio Task 取消；Node 使用 AbortSignal 和 Promise，并覆盖共享/独立 fetch owner。配置的 Python 时长单位为秒，Node 为毫秒。两语言共享 Spec 文本/摘要封装，Cookie 存储和跳转状态各自拥有。新场景不扩大旧发行版本的认证范围。
 
@@ -40,7 +43,7 @@ Python 0.1.4 新增模块级 request/get/post 等一次性同步调用，tests/t
 
 ## 语言适配
 
-当前 43 个场景在证据的 `adaptation` 字段中记录语言差异。Node 统一采用 Promise/异步迭代和 AbortSignal，不提供 Python 同步 API、GIL 或跨线程共享 Session 的承诺。Readable 及 multipart 调用方读取器的所有权不同；任意未配合信号的 Promise 无法被强制中断。
+适用场景在证据的 `adaptation` 字段中记录语言差异。Node 统一采用 Promise/异步迭代和 AbortSignal，不提供 Python 同步 API、GIL 或跨线程共享 Session 的承诺。Readable 及 multipart 调用方读取器的所有权不同；任意未配合信号的 Promise 无法被强制中断。
 
 以下内容与实际测试记录一致：
 
@@ -103,13 +106,13 @@ python node/scripts/test-npm-release.py
 
 源码逐项证据为 `build/node-parity-source-*.json` 和 `build/node-source-*.json`。内置候选安装证据为 `build/node-parity-package-*.json`、`build/node-package-*.json`，归档及 `node-package-info.json` 在 `dist/`。拆分包的独立安装证据和 `npm-package-info.json` 在 `dist/npm/`，避免与内置候选证据混淆。
 
-原生绑定测试同样在完整进程退出状态中判定；它们不计入 212 项 Python 映射。发布汇总还要求同提交 main CI 成功、五平台齐备、包摘要与内容相符、SDK/行为证据完整、授权材料无待审项。GitHub artifact 存在或任务单独绿色不足以代替这些条件。
+原生绑定测试同样在完整进程退出状态中判定；它们不计入248项Python行为映射清单。发布汇总还要求同提交 main CI 成功、五平台齐备、包摘要与内容相符、SDK/行为证据完整、授权材料无待审项。GitHub artifact 存在或任务单独绿色不足以代替这些条件。
 
 主 CI 并行覆盖 Windows x64、Linux glibc x64/arm64、macOS x64/arm64 的 Node 24，并加 Linux x64 的 Node 22 / Go 1.27.3 / Python 3.10；其余组合使用 Go 1.26.10 / Python 3.11。共享 Go 契约、race、C 和 Python 门禁由原流水线执行，不用 Node 重写。
 
 ## 资源回收与独立长测
 
-完整功能套件内的资源回收测试默认持续 30 秒、32 路并发。Linux 当前工具链另执行通用 300 秒检查；双工、SSE、代理、WebSocket 分别在独立任务运行 60 秒混合长测，不计入 232 项功能用例。
+完整功能套件内的资源回收测试默认持续 30 秒、32 路并发。Linux 当前工具链另执行通用 300 秒检查；双工、SSE、代理、WebSocket 分别在独立任务运行 60 秒混合长测，不计入功能用例；实际执行总数以对应日志为准。
 
 ```sh
 npm run test:soak --prefix node

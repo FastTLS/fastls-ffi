@@ -117,7 +117,25 @@ The Python CLI can produce an ordinary pinned bundle:
 python -m fastls profile adapt base-spec.json candidate.json --h2 '2:0;4:131072|100000|0|m,a,s,p' --source 'reviewed local parameters'
 ```
 
-## Daily maintenance and released data (2026-11-22)
+## Current maintenance and SDK delivery (verified 2026-12-17)
+
+Python **0.7.4** / Node **0.16.4** pin published imitate **v0.1.4**, revision `browser-269fba07cce9aef8`, with 154 entries in the complete catalog. Its bounded Windows cold-navigation data covers Chrome **159.0.8154.108**, Edge **159.0.4402.55** and Firefox **162.0.1**. Select `chrome/159/windows`, `edge/159/windows` or `firefox/162/windows`; service aliases are `chrome159`, `edge159` and `firefox162`. Existing defaults remain compatible and need not select these measured versions.
+
+[Source maintenance](https://github.com/FastTLS/imitate/blob/8adc1867c3c8729aa9ed5518d648079cee6d6eea/.github/workflows/browser-maintenance.yml) offers six daily opportunities with cron `17 2,6,10,14,18,22 * * *` (UTC). Capture is skipped only when all three actual successful product captures are less than 18 hours old; a green lightweight skip never refreshes that clock. GitHub scheduling can be delayed and queued jobs can be dropped. An active workflow alone is not proof of a new natural event. Capture, adoption, module publication, consumer releases and user upgrades are recorded separately. See [GitHub schedule limits](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+The new configuration's [genuine schedule run50010137571](https://github.com/FastTLS/imitate/actions/runs/50010137571) was created on December 17 at 08:26:52 UTC and completed successfully at 08:28:45 UTC. Read-only verification matched the frozen workflow/selector content hashes against both default branch `v2` and the run source `8adc1867`; select, all three capture jobs and adopt succeeded. This three-product pipeline execution was not a lightweight skip. It does not establish a changed catalog, automatic consumer upgrades or whole-browser/H3-fingerprint equivalence.
+
+Evidence is limited to Windows x64 cold navigation in specified modes: Chrome en-US headed/minimized, Edge en-US offscreen with software graphics, and Firefox zh-CN headless. Static TLS fields, navigation headers and initial H2 fields do not establish whole-browser behavior, other systems, ECH, resumption, H3 or randomized-order distribution equivalence. ML-DSA remains advertised-only; Chrome's local SHA256 is not a vendor-published checksum.
+
+Older installations require an explicit upgrade or a digest-reviewed per-product ProfileBundle import/pin/rollback through ProfileStore. A Go offline Provider loads the complete catalog; that full export is not an SDK ProfileBundle. Import, Session creation and requests never update data over the network implicitly. See the fixed [v0.1.4 module](https://github.com/FastTLS/imitate/releases/tag/v0.1.4), [Python 0.7.4](https://github.com/FastTLS/fastls-ffi/releases/tag/v0.7.4) and [Node 0.16.4](https://github.com/FastTLS/fastls-ffi/releases/tag/node-v0.16.4).
+
+```sh
+go get github.com/FastTLS/fastls@v0.2.1
+go get github.com/FastTLS/imitate@v0.1.4
+go run github.com/FastTLS/imitate/cmd/imitate-export@v0.1.4 -output fingerprints.json
+```
+
+## November 22, 2026 maintenance and release record (historical)
 
 `imitate v0.1.3` includes Windows profiles based on Chrome **158.0.8127.37**, Edge **158.0.4370.33** and Firefox **160.0.1**, at data revision `browser-8ee4c22c6b779cbb`. Select `chrome/158/windows`, `edge/158/windows` or `firefox/160/windows` explicitly. Existing default selectors remain compatible and do not necessarily select these measured versions. The three services accept explicit `chrome158`, `edge158` and `firefox160` names.
 

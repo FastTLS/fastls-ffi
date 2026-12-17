@@ -1,5 +1,7 @@
 # PyPI 发布：fastls
 
+当前稳定版本为 **fastls==0.7.4**（2026-12-17核对），包含五个平台wheel和一个SDK-only sdist。公开文件身份、安装与来源以 [PyPI0.7.4](https://pypi.org/project/fastls/0.7.4/) 和 [GitHub v0.7.4](https://github.com/FastTLS/fastls-ffi/releases/tag/v0.7.4) 的实际记录为准；安装见 [INSTALL.md](INSTALL.md)。本次文档后置提交不移动既有标签、不替换包字节，也不因文档SHA变化重建SDK或重新运行原生资源认证。
+
 Python 新发行名为 `fastls`，导入名仍为 `fastls`；GitHub 仓库和 C ABI 不改名。历史 v0.1.2 使用 `fastls-ffi`，已有附件和版本标签不重写。
 
 ## Trusted Publisher
@@ -18,7 +20,7 @@ Python 新发行名为 `fastls`，导入名仍为 `fastls`；GitHub 仓库和 C 
 
 ## 构建和上传条件
 
-1. 所有 push/PR 运行正常原生矩阵。发行元数据、安装升级卸载测试和 fixture 均使用新包名。
+1. push/PR按实际改动和分级计划选择检查，纯文档只检查文档；正式发行仍要求实际候选五平台身份、相关安装与全部必需门禁通过。发行元数据、安装升级卸载测试和fixture使用正式包名。
 2. Linux 使用固定 `auditwheel==6.8.2`、`patchelf==0.19.1.0`，审计并生成 `manylinux_2_39_x86_64`/`manylinux_2_39_aarch64`，之后才绑定 CI 输入并执行消费者测试。若修复改变原生库内容，拒绝沿用旧构建摘要。
 3. 完整门禁 `required` 通过后，`pypi-candidate` 选择 Go 1.26.10 的五个正式平台组合，拒绝缺失、修改、混合源码或错误包名/版本/平台的候选；运行 `twine check --strict`，保存 `pypi-validated` artifact。
 4. 普通分支/PR 只生成带 `.devN` 的已验证候选，`publish-pypi` 跳过。标签由 `workflow_dispatch` 手动运行也不会触发该上传 job。

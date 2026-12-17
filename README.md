@@ -1,6 +1,6 @@
 # Fastls Python / Node.js SDK
 
-本源码候选为 Python **0.7.4** / Node **0.16.4**，采用 imitate **v0.1.4** 的 Windows 浏览器数据；显式选择 `chrome/159/windows`、`edge/159/windows`、`firefox/162/windows`。本次正式发行与默认 Node VM 资源验收尚未完成；当前已核验的稳定版仍为 Python **0.7.3** / Node **0.16.3**。版本、摘要与来源以对应 registry 和成功发行回执为准，见[浏览器配置说明](FINGERPRINTS.zh-CN.md)。
+当前稳定版：Python **0.7.4** / Node **0.16.4**（2026-12-17核对），固定 Go **v0.2.1** 与 imitate **v0.1.4**。Windows 配置可显式选择 `chrome/159/windows`、`edge/159/windows`、`firefox/162/windows`。正式版本、摘要、签名与来源见 [PyPI](https://pypi.org/project/fastls/0.7.4/)、[npm](https://www.npmjs.com/package/@fastls/fastls/v/0.16.4) 和 [SDK Releases](https://github.com/FastTLS/fastls-ffi/releases)；证据边界与用户升级见[浏览器配置说明](FINGERPRINTS.zh-CN.md)。
 
 历史 Python **0.7.1** 与 Node **0.16.1** 候选固定 Go **v0.2.1**，引入 H3 错误连接退休与认证原生字节提升。Node 0.16.1 的部分上传记录未证明该旧版本已补齐；后续 0.16.2/0.16.3 已独立完成发行。见[交付与回收说明](DELIVERY_LIFECYCLE.zh-CN.md)。
 
@@ -20,10 +20,10 @@ Python 0.3.0 / Node 0.12.0 新增认证与请求 Cookie 接口、可选重试和
 
 ## Python：安装与使用
 
-需要 Python 3.10+；当前已核验稳定版为 `fastls==0.7.3`，发行名和导入名均为 `fastls`。
+需要 Python 3.10+；当前已核验稳定版为 `fastls==0.7.4`，发行名和导入名均为 `fastls`。
 
 ```sh
-python -m pip install --only-binary=:all: fastls==0.7.3
+python -m pip install --only-binary=:all: fastls==0.7.4
 ```
 
 ```python
@@ -40,10 +40,10 @@ print(response.status_code, response.text)
 
 ## Node.js：安装与使用
 
-需要 Node.js 22+。以下命令安装已核验稳定版 `@fastls/fastls@0.16.3`。
+需要 Node.js 22+。以下命令安装已核验稳定版 `@fastls/fastls@0.16.4`。
 
 ```sh
-npm install @fastls/fastls@0.16.3
+npm install @fastls/fastls@0.16.4
 ```
 
 ```js
@@ -78,6 +78,8 @@ try {
 - WebSocket 不支持压缩、自动重连或 H2/H3 Extended CONNECT；SSE 不自动重连。
 - 支持显式直连 HTTPS/H3 及受控创建配置；浏览器 H3 指纹、UDP 代理和自动 Alt-Svc 仍未支持。H3 与其它配置的组合以[能力契约](CAPABILITIES.md)为准。
 - ABI 扩展按能力检测；显式加载外部库时须匹配 SDK，不能只检查 ABI 版本号。
+
+本次Linux通用300秒资源场景在Node24.22.3默认堆配置下通过原RSS阈值；测试显式启用GC且未设置年轻代或旧生代堆上限，不外推任意负载。11月22日原默认VM失败与受控参数结果仍保留，详见[Node资源验收范围](node/README.md#资源验收范围)。
 
 ## 更多用法
 

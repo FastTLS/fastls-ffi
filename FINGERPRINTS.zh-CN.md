@@ -34,7 +34,25 @@ H2 格式为 `settings|连接窗口增量|优先级帧|伪头顺序`。例如 `2
 python -m fastls profile adapt base-spec.json candidate.json --h2 '2:0;4:131072|100000|0|m,a,s,p' --source 'reviewed local parameters'
 ```
 
-## 每日维护与已发布数据（2026-11-22）
+## 当前维护与SDK交付（2026-12-17核对）
+
+Python **0.7.4** / Node **0.16.4** 固定已发布的 imitate **v0.1.4**，数据修订 `browser-269fba07cce9aef8`，完整目录154项。包含 Windows Chrome **159.0.8154.108**、Edge **159.0.4402.55** 和 Firefox **162.0.1** 的有界冷导航配置；显式选择 `chrome/159/windows`、`edge/159/windows`、`firefox/162/windows`，服务适配层短名为 `chrome159`、`edge159`、`firefox162`。默认selector保持兼容，不保证默认别名选中这批实测版本。
+
+[源库维护](https://github.com/FastTLS/imitate/blob/8adc1867c3c8729aa9ed5518d648079cee6d6eea/.github/workflows/browser-maintenance.yml)每天提供六次检查机会，cron 为 `17 2,6,10,14,18,22 * * *`（UTC）。只有Chrome、Edge、Firefox三产品真实成功采集均在过去18小时内，才跳过重复采集；绿色轻量跳过不刷新采集时钟。GitHub调度可能延迟或丢弃排队任务，工作流active不等于新配置自然事件已验收；源采集、采用、模块发行、消费者发行和用户升级分别记录。观察边界见 [GitHub schedule说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
+
+新配置的[真实自然schedule运行50010137571](https://github.com/FastTLS/imitate/actions/runs/50010137571)于北京时间12月17日16:26:52创建、16:28:45成功完成。只读核对确认默认分支`v2`与该run来源`8adc1867`里的workflow/selector内容hash均与冻结基线一致，select、三个capture和adopt全部success，属于三产品任务执行而非轻量跳过。该结果不代表目录必有变更、下游自动升级或完整浏览器/H3指纹一致。
+
+证据限Windows x64指定模式冷导航：Chrome为en-US有界面最小化，Edge为en-US窗口移至屏幕外并使用软件图形模式，Firefox为zh-CN无头。TLS静态字段、导航请求头与H2初始字段不代表完整浏览器、其它系统、ECH、恢复连接、H3或随机顺序分布等价。ML-DSA仍仅为声明能力；Chrome本地SHA256不冒充厂商摘要。
+
+旧安装须显式升级，或通过现有ProfileStore导入、核对摘要、固定与回滚单产品ProfileBundle。完整Go目录用于Go离线Provider，不能直接作为SDK的ProfileBundle导入。导入、创建Session与发请求不会隐式联网更新。已发布固定源模块见 [v0.1.4](https://github.com/FastTLS/imitate/releases/tag/v0.1.4)，对应SDK见 [Python0.7.4](https://github.com/FastTLS/fastls-ffi/releases/tag/v0.7.4) 与 [Node0.16.4](https://github.com/FastTLS/fastls-ffi/releases/tag/node-v0.16.4)。
+
+```sh
+go get github.com/FastTLS/fastls@v0.2.1
+go get github.com/FastTLS/imitate@v0.1.4
+go run github.com/FastTLS/imitate/cmd/imitate-export@v0.1.4 -output fingerprints.json
+```
+
+## 2026-11-22维护与交付记录（历史）
 
 `imitate v0.1.3` 包含 Chrome **158.0.8127.37**、Edge **158.0.4370.33** 和 Firefox **160.0.1** 的 Windows 配置，数据修订为 `browser-8ee4c22c6b779cbb`。使用规范 ID `chrome/158/windows`、`edge/158/windows`、`firefox/160/windows`；既有默认 selector 保持兼容，不保证默认别名选中这批实测版本。三个服务也支持显式的 `chrome158`、`edge158`、`firefox160` 名称。
 
