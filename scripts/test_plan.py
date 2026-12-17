@@ -86,7 +86,7 @@ def choose(files, *, requested='auto', release=None, previous=None, uncertain=Fa
     from ci import TARGETS
     pypi_tools = {'scripts/promote_tag.py', 'tests/publish_promotion_checks.py'}
     publishing_only = bool(files) and set(files) <= PUBLISHING_TOOLS | pypi_tools and any(
-        p.startswith('node/scripts/') or p in ('scripts/promote_tag.py', 'scripts/test_plan.py', 'tests/test_ci_plan.py') for p in files)
+        p.startswith('node/scripts/') or p in ('scripts/promote_tag.py', 'scripts/test_plan.py', 'tests/test_ci_plan.py', '.github/workflows/browser-dependency.yml') for p in files)
     if publishing_only and not (release or uncertain or override or requested != 'auto'):
         return dict(tier='patch', reasons=['publication tools only; original certified archives are unchanged; publishing workflow runs rejection/source-identity tests'],
             files=files, native=False, node=False, matrix=TARGETS[:2],
