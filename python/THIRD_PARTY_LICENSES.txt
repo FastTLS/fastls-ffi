@@ -743,7 +743,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
 Module: github.com/FastTLS/imitate
-Version: v0.1.3
+Version: v0.1.4
 File: LICENSE
 ------------------------------------------------------------------------------
 
@@ -2072,7 +2072,7 @@ This product's test suite uses uTLS, also distributed under a BSD-style
 license. See third_party/utls.LICENSE.
 
 ==============================================================================
-Reviewed source: imitate@7d105953ef6a49dee5eb18c7cba50e2ddb67712f
+Reviewed source: imitate@bfb82e6f7b006c388028b703c5e24da92528f772
 File: LICENSE
 ------------------------------------------------------------------------------
 

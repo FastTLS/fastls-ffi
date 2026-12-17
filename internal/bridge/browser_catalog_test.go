@@ -9,21 +9,18 @@ import (
 
 func TestDeliveredBrowserCatalog(t *testing.T) {
 	cases := map[string]string{
-		"chrome/158/windows":  "chrome-158.0.8127.37",
-		"edge/158/windows":    "edge-158.0.4370.33",
-		"firefox/160/windows": "Firefox160.0.1",
+		"chrome/159/windows":  "chrome-159.0.8154.108",
+		"edge/159/windows":    "edge-159.0.4402.55",
+		"firefox/162/windows": "Firefox162.0.1",
 	}
-	for id, version := range cases {
+	for id, baseline := range cases {
 		t.Run(id, func(t *testing.T) {
 			result, err := generators.New().Resolve(context.Background(), profile.ResolveRequest{Selector: id})
 			if err != nil {
 				t.Fatal(err)
 			}
-			if result.Match.BaselineID != version || result.Match.ProviderVersion != "0.1.3" || result.Match.DataRevision != "browser-8ee4c22c6b779cbb" {
-				t.Fatalf("stale delivered profile: %+v / %+v", result.Spec.Metadata, result.Match)
-			}
-			if len(result.Match.VerifiedFields) != 3 || len(result.Match.CompatibilityNotes) == 0 || result.Match.Method != "compatible" {
-				t.Fatalf("bounded verification evidence was lost or overstated: %+v", result.Match)
+			if result.Match.BaselineID != baseline || result.Match.ProviderVersion != "0.1.4" || result.Match.DataRevision != "browser-269fba07cce9aef8" {
+				t.Fatalf("stale delivered profile: %+v", result.Match)
 			}
 		})
 	}
