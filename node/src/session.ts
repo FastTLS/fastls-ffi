@@ -483,7 +483,7 @@ export class Session {
     finally{if(cookieMode==="session" && !this.closed){const info=ws.info;if(info.status!==101 || info.state==="headers" || info.state==="eof")this.cookies.extract(prepared.url,ws.headers.getAll("set-cookie"));}}
   }
 
-  listProfiles(): string[] { this.ensureOpen(); return this.native.call("profiles"); }
+  listProfiles(): string[] { this.ensureOpen(); return this.native.profiles(); }
   stats(): Stats { this.ensureOpen(); return this.native.call("stats"); }
   closeIdleConnections(): void { this.ensureOpen(); this.native.call("session_close_idle", this.handle); }
   close(): void {

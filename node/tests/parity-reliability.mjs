@@ -157,7 +157,10 @@ p('test_profile_bundle_roundtrip_pin_and_wire_replay', async t => {
   const s = session(t, { profileSpec: again.spec });
   assert.deepEqual((await s.get(fixture.wire + '/')).json().settings, bundle.spec.toJSON().http2.settings);
 });
-p('test_profile_store_atomic_activation_and_rollback', async () => {
+p('test_profile_store_atomic_activation_and_rollback', async t => {
+  const browser = session(t), catalog = browser.listProfiles();
+  const callerCopy = browser.listProfiles(); callerCopy.length = 0;
+  assert.deepEqual(browser.listProfiles(), catalog);
   const first = sdk.ProfileBundle.create(spec(), { source: 'one' });
   const value = first.spec.toJSON(); value.http2.settings = [{ id: 2, value: 0 }, { id: 4, value: 65536 }];
   const second = sdk.ProfileBundle.create(new sdk.ProfileSpec(value), { source: 'two' });
@@ -167,7 +170,9 @@ p('test_profile_store_atomic_activation_and_rollback', async () => {
     const one = join(directory, 'one.json'), two = join(directory, 'two.json');
     first.export(one); second.export(two); store.install(one, first.sha256); store.install(two, second.sha256);
     assert.equal(store.load().sha256, second.sha256);
+    assert.deepEqual(browser.listProfiles(), catalog);
     assert.equal(store.rollback().sha256, first.sha256);
+    assert.deepEqual(browser.listProfiles(), catalog);
     const before = readFileSync(join(directory, 'store/state.json'));
     assert.throws(() => store.install(two, '0'.repeat(64)));
     assert.deepEqual(readFileSync(join(directory, 'store/state.json')), before);

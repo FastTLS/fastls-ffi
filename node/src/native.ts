@@ -73,6 +73,7 @@ function pinLibrary(path: string): void {
 
 export class Native {
   private functions: Record<string, NativeFunction> = {};
+  private profileIDs?: readonly string[];
   readonly transportOptionsAvailable: boolean = false;
   readonly http3ConfigAvailable: boolean = false;
   readonly notificationsAvailable: boolean;
@@ -196,6 +197,14 @@ export class Native {
     }
     const raw = encodeNativeJSON(input);
     return this.call<Record<string, unknown>>("profile_adapt", raw, raw.length);
+  }
+
+  profiles(): string[] {
+    // The ABI lists the catalog embedded in this loaded library. Offline
+    // ProfileStore entries are passed as explicit specs, never registered here.
+    // Keep one snapshot per library, but give each caller its own mutable array.
+    this.profileIDs ??= Object.freeze(this.call<string[]>("profiles"));
+    return this.profileIDs.slice();
   }
 
   start(input: unknown): bigint {

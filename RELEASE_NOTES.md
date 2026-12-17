@@ -1,3 +1,7 @@
+# Python 0.7.4 / Node 0.16.4
+
+Pins imitate v0.1.4 and catalog browser-269fba07cce9aef8 with verified Chrome 159.0.8154.108, Edge 159.0.4402.55 and Firefox 162.0.1 Windows profiles. Evidence remains scoped to Windows x64 cold navigation TLS, headers and initial H2 fields; defaults and ABI v1 are preserved. Node now snapshots the immutable profile ID catalog per loaded native library and returns independent arrays, avoiding repeated native JSON conversion. Offline ProfileStore activation does not change the embedded catalog. The generic Node resource check uses default VM heap settings and retains its original memory limits.
+
 # Python 0.7.3 / Node 0.16.3
 
 Pins imitate v0.1.3 with verified Chrome 158.0.8127.37, Edge 158.0.4370.33 and Firefox 160.0.1 Windows profiles. The evidence covers Windows x64 cold H1/H2 navigation, with explicit product/version selectors. ABI v1 and existing default selectors are preserved. Daily source adoption and explicit offline Bundle import are separate from SDK release delivery; installed packages do not silently download updates.

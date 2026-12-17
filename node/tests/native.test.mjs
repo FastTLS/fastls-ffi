@@ -27,3 +27,32 @@ test('native binding validates invalid handles and owns output buffers', () => {
   assert.throws(() => native.read(18446744073709551615n, Buffer.alloc(16)), /invalid or closed/);
   assert.throws(() => Native.load('/missing-fastls-library'), /Cannot find Fastls/);
 });
+
+test('embedded catalogs are isolated per library and caller without repeated FFI allocation', () => {
+  let reads = 0;
+  const native = Object.assign(Object.create(Native.prototype), { call(name) {
+    assert.equal(name, 'profiles');
+    reads++;
+    return ['chrome/156/windows', 'firefox/160/windows'];
+  } });
+  const first = native.profiles();
+  first.reverse();
+  first.pop();
+  first.push('caller-only');
+  assert.deepEqual(native.profiles(), ['chrome/156/windows', 'firefox/160/windows']);
+  assert.equal(reads, 1);
+  const other = Object.assign(Object.create(Native.prototype), { call() { return ['other-library']; } });
+  assert.deepEqual(other.profiles(), ['other-library']);
+  assert.deepEqual(native.profiles(), ['chrome/156/windows', 'firefox/160/windows']);
+});
+
+test('a failed embedded catalog read remains retryable', () => {
+  let reads = 0;
+  const native = Object.assign(Object.create(Native.prototype), { call() {
+    if (++reads === 1) throw new Error('catalog unavailable');
+    return ['chrome/156/windows'];
+  } });
+  assert.throws(() => native.profiles(), /catalog unavailable/);
+  assert.deepEqual(native.profiles(), ['chrome/156/windows']);
+  assert.equal(reads, 2);
+});

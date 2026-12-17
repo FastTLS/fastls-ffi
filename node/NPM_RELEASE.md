@@ -1,5 +1,7 @@
 # npm 分发与发布
 
+本次源码候选为 **0.16.4**，尚未完成正式上传与公开来源/安装核验，不能据 package.json 版本提升写成已经发布。后续发布仅使用六包已配置的 GitHub Actions OIDC Trusted Publisher，不采用本机登录或长期 Token 回退。
+
 所有命令从仓库根目录执行。当前正式版本为 `0.16.3`（2026-11-22 核对），正式发布使用 `latest`；历史开发版为 `0.10.1-dev.0`；版本或发布状态以 `node/package.json`、npm registry 和成功工作流为准。用户 API 见 [README.md](README.md)，测试范围见 [PARITY.md](PARITY.md)。
 
 主包是 `@fastls/fastls`，原生库通过同版本的可选依赖分发：
@@ -44,7 +46,9 @@ python node/scripts/test-npm-release.py
 
 预发布版本使用 next 标签，稳定版本使用 latest。版本发布后不能替换；发布脚本会先检查全部归档与 registry，遇到同版本不同内容立即停止。网络中断后的重试可以跳过已发布且 SHA-512、签名来源与发布者输入均通过核验的包，依旧保证原生包先于主包。
 
-## 账号操作与首次发布
+## 历史首次发布流程（不适用于后续发布）
+
+以下保留首次创建包的历史操作，不是当前发布指令或回退授权。六包已存在；本次与后续发布均核对下一节的实际 Trusted Publisher 并使用 GitHub Actions OIDC。认证失败先定位工作流、Environment、实际发布身份与 npm 设置，不执行本节的本机登录命令。
 
 维护者完成 npm 邮箱验证、2FA，确认对 `@fastls` 下六个包均有发布权限。用户名为 `fastls` 的个人账号可以发布自己的 `@fastls/*` 包，无需额外创建同名组织；GitHub 组织权限不自动授予 npm 权限。先在本机登录并检查用户名，无需将密码、验证码或 Token 发到聊天中：
 

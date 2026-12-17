@@ -1,6 +1,8 @@
 # Fastls Python / Node.js SDK
 
-Python **0.7.1** / Node **0.16.1**：固定 Go **v0.2.1**，修复 H3 长正文期间错误连接回收；发布确认保持原预算，正式包装可复用认证原生字节。见[交付与回收说明](DELIVERY_LIFECYCLE.zh-CN.md)。
+本源码候选为 Python **0.7.4** / Node **0.16.4**，采用 imitate **v0.1.4** 的 Windows 浏览器数据；显式选择 `chrome/159/windows`、`edge/159/windows`、`firefox/162/windows`。本次正式发行与默认 Node VM 资源验收尚未完成；当前已核验的稳定版仍为 Python **0.7.3** / Node **0.16.3**。版本、摘要与来源以对应 registry 和成功发行回执为准，见[浏览器配置说明](FINGERPRINTS.zh-CN.md)。
+
+历史 Python **0.7.1** 与 Node **0.16.1** 候选固定 Go **v0.2.1**，引入 H3 错误连接退休与认证原生字节提升。Node 0.16.1 的部分上传记录未证明该旧版本已补齐；后续 0.16.2/0.16.3 已独立完成发行。见[交付与回收说明](DELIVERY_LIFECYCLE.zh-CN.md)。
 
 Python 0.7.0 / Node 0.16.0 新增 [H3 七项受控配置与有效快照](H3_CONFIG.zh-CN.md)，固定 Go v0.2.0；创建时选择显式 H3，原生能力为 http3_config_v1。
 
@@ -18,10 +20,10 @@ Python 0.3.0 / Node 0.12.0 新增认证与请求 Cookie 接口、可选重试和
 
 ## Python：安装与使用
 
-需要 Python 3.10+；本版本为 `fastls==0.7.1`，发行名和导入名均为 `fastls`。
+需要 Python 3.10+；当前已核验稳定版为 `fastls==0.7.3`，发行名和导入名均为 `fastls`。
 
 ```sh
-python -m pip install --only-binary=:all: fastls==0.7.1
+python -m pip install --only-binary=:all: fastls==0.7.3
 ```
 
 ```python
@@ -38,10 +40,10 @@ print(response.status_code, response.text)
 
 ## Node.js：安装与使用
 
-需要 Node.js 22+。以下命令安装正式版 `@fastls/fastls@0.16.1`。
+需要 Node.js 22+。以下命令安装已核验稳定版 `@fastls/fastls@0.16.3`。
 
 ```sh
-npm install @fastls/fastls@0.16.1
+npm install @fastls/fastls@0.16.3
 ```
 
 ```js
@@ -69,12 +71,12 @@ try {
 
 ## 限制与资源管理
 
-- 不开放完整自定义 TLS Spec，不承诺 requests/httpx/fetch 的完整兼容，也不提供完整浏览器运行时。
+- 已支持经校验的完整 profile Spec；不开放任意后端对象，不承诺 requests/httpx/fetch 的完整兼容，也不提供完整浏览器运行时。
 - 普通 HTTP 响应缓存上限 32 MiB，更大正文使用 stream；解压后默认上限 256 MiB，流式读取也受约束。
 - Python 超时单位为秒，Node 为毫秒；HTTP 错误状态通过 raise_for_status()/raiseForStatus() 主动检查。
 - Session、流式响应、SSE、WebSocket 必须关闭；同一响应仅允许一个读取者。
 - WebSocket 不支持压缩、自动重连或 H2/H3 Extended CONNECT；SSE 不自动重连。
-- SDK 文档的正式功能范围为 H1/H2，不因 Go 核心存在 H3 路径就承诺 SDK 提供 H3 指纹能力。
+- 支持显式直连 HTTPS/H3 及受控创建配置；浏览器 H3 指纹、UDP 代理和自动 Alt-Svc 仍未支持。H3 与其它配置的组合以[能力契约](CAPABILITIES.md)为准。
 - ABI 扩展按能力检测；显式加载外部库时须匹配 SDK，不能只检查 ABI 版本号。
 
 ## 更多用法
@@ -102,9 +104,9 @@ try {
 
 源码开发、编译器要求及 ABI 说明已整理到 [DEVELOPMENT.md](DEVELOPMENT.md) 和 [ABI.md](ABI.md)。普通 wheel/npm 用户无需构建。
 
-## Development capability design
+## Capability design history
 
-[Address policy and complete profile.Spec decisions](CAPABILITY_DESIGN.md) describe separate future capabilities. Neither option is implemented or advertised by this documentation change.
+[Address policy and complete profile.Spec decisions](CAPABILITY_DESIGN.md) preserve the original design. AddressPolicy, complete profile Spec and explicit H3 were implemented in later releases; current behavior and capability guards are documented in [CAPABILITIES.md](CAPABILITIES.md). Historical design status does not describe current support.
 
 
 [S4 development certification and long-observation scope](CERTIFICATION.md).

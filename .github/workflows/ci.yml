@@ -705,7 +705,7 @@ jobs:
         python-version: ${{ matrix.python }}
     - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
       with:
-        node-version: ${{ matrix.node }}
+        node-version: ${{ matrix.kind == 'generic' && '24.22.3' || matrix.node }}
     - name: Download verified build inputs
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
